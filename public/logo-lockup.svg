@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" fill="none">
+  <rect width="640" height="160" rx="16" fill="#F6F4EF"/>
+  <g transform="translate(36, 36)">
+    <rect width="88" height="88" rx="20" fill="#111110"/>
+    <path d="M26 24.75V63.25M26 44L50.875 24.75M35.0625 37.125L55 63.25" stroke="#F6F4EF" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>
+    <circle cx="63.25" cy="24.75" r="7" fill="#E05A3D"/>
+  </g>
+  <text x="156" y="96" fill="#111110" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="6">KARYA</text>
+  <text x="392" y="94" fill="#57554F" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="28" font-weight="400" letter-spacing="4">STUDIO</text>
+</svg>

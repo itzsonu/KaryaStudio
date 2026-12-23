@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #F6F4EF;
+  --color-surface: #EEEBE3;
+  --color-surface-strong: #E5E0D5;
+  --color-ink: #111110;
+  --color-ink-soft: #2A2925;
+  --color-muted: #57554F;
+  --color-border-hair: #D8D4C9;
+  --color-border-dark: #2A2925;
+  --color-accent: #B53D24;
+  --color-accent-bright: #E05A3D;
+  --color-whatsapp: #1E7E46;
+  --color-whatsapp-hover: #186638;
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F6F4EF;
+  color: #111110;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #F6F4EF;
+  color: #111110;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+::selection {
+  background-color: #111110;
+  color: #F6F4EF;
+}
+
+/* Subtle editorial paper texture (zero HTTP requests) */
+.bg-paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 16, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 16, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(246, 244, 239, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 244, 239, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Crisp underline hover transition */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+/* Subtle hero entrance keyframes (never hides content if animations disabled) */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-rise {
+  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-rise-delay-1 {
+  animation: heroRise 0.75s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-rise-delay-2 {
+  animation: heroRise 0.8s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-rise-delay-3 {
+  animation: heroRise 0.85s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal (progressive enhancement: visible by default when JS marks ready) */
+.reveal-item {
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-ready .reveal-item:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gentle CSS marquee */
+@keyframes studioMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: studioMarquee 36s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Subtle floating motion on hero preview device */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+/* Modal / Drawer entrance */
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panelSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-panel-fade {
+  animation: panelFadeIn 0.22s ease-out both;
+}
+
+.animate-panel-slide {
+  animation: panelSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-rise,
+  .animate-hero-rise-delay-1,
+  .animate-hero-rise-delay-2,
+  .animate-hero-rise-delay-3,
+  .animate-marquee,
+  .animate-gentle-float,
+  .animate-panel-fade,
+  .animate-panel-slide {
+    animation: none !important;
+  }
+
+  .reveal-ready .reveal-item:not(.is-visible) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal-item {
+    transition: none !important;
+  }
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid #B53D24;
+  outline-offset: 2px;
+}
