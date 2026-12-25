@@ -20,7 +20,12 @@ import {
   resolveConfiguredSiteUrl,
   siteConfig,
 } from "@/config/site";
-import { getNextProject, getProjectBySlug, projects } from "@/data/projects";
+import {
+  getNextProject,
+  getPrevProject,
+  getProjectBySlug,
+  projects,
+} from "@/data/projects";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -90,6 +95,7 @@ export default async function CaseStudyPage({
   }
 
   const nextProject = getNextProject(project.slug);
+  const prevProject = getPrevProject(project.slug);
   const whatsappUrl = buildWhatsappUrl(
     `Hello! I read the "${project.title}" case study on ${siteConfig.brand.name} and would like to discuss a similar website project.`
   );
@@ -292,8 +298,13 @@ export default async function CaseStudyPage({
         {/* SECTION G — Closing Project CTA */}
         <ProjectCTA project={project} whatsappUrl={whatsappUrl} />
 
-        {/* SECTION H — Next Project Navigation with thumbnail */}
-        {nextProject && <NextProjectNavigation nextProject={nextProject} />}
+        {/* SECTION H — Previous / Next Project Navigation with thumbnail */}
+        {nextProject && (
+          <NextProjectNavigation
+            nextProject={nextProject}
+            prevProject={prevProject}
+          />
+        )}
       </main>
 
       <Footer basePath="/" />

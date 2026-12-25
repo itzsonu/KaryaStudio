@@ -220,7 +220,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
             <div className="mt-8 overflow-hidden rounded-2xl border border-border-dark bg-ink text-canvas shadow-[0_28px_60px_-34px_rgba(17,17,16,0.45)]">
               <div className="flex items-center justify-between border-b border-dashed border-canvas/15 px-6 py-4 font-mono text-[10px] uppercase tracking-[0.12em] text-canvas/50">
                 <span>Direct Channels</span>
-                <span className="text-accent-bright">Fast Reply</span>
+                <span className="text-accent-bright">Prefilled message ready</span>
               </div>
 
               <div className="divide-y divide-border-dark px-6">
@@ -517,6 +517,16 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     <p className="mt-1 text-[14px] text-muted">
                       Takes under a minute. Fields marked * are required.
                     </p>
+                    {preselectedService &&
+                      values.projectType === preselectedService && (
+                        <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.06] px-3 py-1 font-mono text-[10.5px] text-accent">
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 rounded-full bg-accent"
+                          />
+                          <span>Pre-selected: {preselectedService}</span>
+                        </p>
+                      )}
                   </div>
 
                   {/* Honeypot field (hidden from assistive tech & humans) */}
@@ -749,12 +759,20 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="enquiry-description"
-                      className="block text-[13px] font-semibold text-ink mb-2"
-                    >
-                      Project Description *
-                    </label>
+                    <div className="flex items-baseline justify-between gap-2 mb-2">
+                      <label
+                        htmlFor="enquiry-description"
+                        className="block text-[13px] font-semibold text-ink"
+                      >
+                        Project Description *
+                      </label>
+                      {values.description.trim().length > 0 &&
+                        values.description.trim().length < 15 && (
+                          <span className="font-mono text-[10.5px] text-muted">
+                            {15 - values.description.trim().length} more chars
+                          </span>
+                        )}
+                    </div>
                     <textarea
                       id="enquiry-description"
                       name="description"
@@ -769,13 +787,20 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         }
                       }}
                       aria-invalid={Boolean(errors.description)}
-                      aria-describedby={errors.description ? "error-desc" : undefined}
+                      aria-describedby={
+                        errors.description
+                          ? "desc-hint error-desc"
+                          : "desc-hint"
+                      }
                       className={`w-full resize-y rounded-xl border bg-canvas/55 px-4 py-3 text-[15px] leading-[1.6] text-ink placeholder:text-muted/60 transition-colors focus:bg-white focus:outline-none ${
                         errors.description
                           ? "border-accent"
                           : "border-border-hair focus:border-ink"
                       }`}
                     />
+                    <p id="desc-hint" className="mt-1.5 text-[12px] text-muted">
+                      Helpful to share: pages needed, reference site, or target launch window.
+                    </p>
                     <AnimatePresence>
                       {errors.description && (
                         <m.p

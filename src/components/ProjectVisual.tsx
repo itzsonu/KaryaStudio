@@ -1,6 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { useRef } from "react";
+import {
+  m,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
 import { Globe } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import {
@@ -32,9 +39,12 @@ function getHostname(rawUrl?: string): string {
 
 /**
  * Renders verified `next/image` project screenshots at their exact natural
- * aspect ratio (`cover.width / cover.height`) so zero hero content is cropped
- * or stretched, and falls back to the existing interactive mockups for the
- * four preserved founder/concept records.
+ * aspect ratio (`cover.width / cover.height`) with:
+ * - Static 1.6% edge-bleed scale to trim baked-in 2-3px dark capture lines
+ *   without editing original WebP files.
+ * - Subtle ±4px desktop pointer-driven directional drift (zero re-renders)
+ *   safely contained inside the overflow-hidden hover zoom margin.
+ * - Fallback to existing interactive mockups for founder/concept records.
  */
 export function ProjectVisual({
   project,
@@ -44,6 +54,29 @@ export function ProjectVisual({
   darkFrame = false,
   className,
 }: ProjectVisualProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const driftX = useSpring(rawX, { stiffness: 200, damping: 26, mass: 0.5 });
+  const driftY = useSpring(rawY, { stiffness: 200, damping: 26, mass: 0.5 });
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion || e.pointerType !== "mouse" || !frameRef.current) {
+      return;
+    }
+    const rect = frameRef.current.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    rawX.set(-nx * 8);
+    rawY.set(-ny * 6);
+  };
+
+  const handlePointerLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+  };
+
   const cover = project.media.cover;
 
   if (cover) {
@@ -51,6 +84,9 @@ export function ProjectVisual({
 
     return (
       <div
+        ref={frameRef}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
         className={`relative overflow-hidden rounded-xl border ${
           darkFrame
             ? "border-canvas/12 bg-[#191917] shadow-[0_30px_70px_-28px_rgba(0,0,0,0.65)]"
@@ -93,26 +129,29 @@ export function ProjectVisual({
           </div>
         )}
 
-        {/* Exact natural aspect-ratio box prevents cropping, stretching & CLS.
-            Static 1.6% edge-bleed scale trims baked-in 2-3px dark capture lines
-            found on source screenshots (e.g. dry-fruit-house, eraya-style,
-            ruhil-residency-2) without altering original WebP files. */}
         <div
           className={`relative w-full overflow-hidden ${
             darkFrame ? "bg-[#191917]" : "bg-white"
           }`}
           style={{ aspectRatio: `${cover.width} / ${cover.height}` }}
         >
-          <Image
-            src={cover.src}
-            alt={cover.alt}
-            width={cover.width}
-            height={cover.height}
-            sizes={sizes}
-            priority={priority}
-            loading={priority ? undefined : "lazy"}
-            className="h-full w-full scale-[1.016] object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.042] motion-reduce:transition-none motion-reduce:group-hover:scale-[1.016]"
-          />
+          <m.div
+            style={
+              shouldReduceMotion ? undefined : { x: driftX, y: driftY }
+            }
+            className="h-full w-full will-change-transform"
+          >
+            <Image
+              src={cover.src}
+              alt={cover.alt}
+              width={cover.width}
+              height={cover.height}
+              sizes={sizes}
+              priority={priority}
+              loading={priority ? undefined : "lazy"}
+              className="h-full w-full scale-[1.016] object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.044] motion-reduce:transition-none motion-reduce:group-hover:scale-[1.016]"
+            />
+          </m.div>
         </div>
       </div>
     );

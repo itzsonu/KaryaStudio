@@ -24,7 +24,7 @@ export function Footer({ basePath = "" }: { basePath?: string }) {
             href={resolveHash("#home")}
             aria-label="Back to top"
             data-cursor="TOP"
-            className="group inline-flex items-center gap-2.5 rounded-full border border-border-dark px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-canvas/75 transition-[border-color,color,transform] duration-250 hover:-translate-y-0.5 hover:border-accent-bright hover:text-accent-bright"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-border-dark px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-canvas/75 transition-[background-color,border-color,color,transform] duration-250 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:border-accent-bright hover:bg-accent-bright hover:text-ink active:scale-[0.97]"
           >
             <span className="hidden sm:inline">Back to top</span>
             <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />

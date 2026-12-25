@@ -68,7 +68,7 @@ export function MagneticButton({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={{ x, y }}
-      className={`inline-block ${className ?? ""}`}
+      className={className ?? "inline-block"}
     >
       {children}
     </m.div>

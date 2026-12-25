@@ -24,7 +24,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-x-clip border-b border-border-hair bg-canvas bg-paper-grid pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24"
+      className="relative overflow-x-clip border-b border-border-hair bg-canvas bg-paper-grid pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-28 lg:pb-20"
     >
       {/* Subtle architectural warm top wash (zero blur cost) */}
       <div
@@ -39,7 +39,7 @@ export function Hero() {
       <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
         {/* Top Editorial Masthead Strip */}
         <HeroEntrance delay={0} y={8} duration={0.46}>
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border-hair pb-4">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-border-hair pb-3.5">
             <div className="inline-flex items-center gap-2.5">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping motion-reduce:animate-none rounded-full bg-whatsapp opacity-65" />
@@ -62,7 +62,7 @@ export function Hero() {
         <HeroHeadline />
 
         {/* Asymmetric Editorial Lower Spread */}
-        <div className="mt-12 grid items-end gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-8 grid items-end gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Narrative, CTAs & Audience Index */}
           <div className="lg:col-span-5 lg:pb-2">
             <HeroEntrance delay={0.32} y={14} duration={0.58}>
@@ -103,7 +103,7 @@ export function Hero() {
                 )}
               </div>
 
-              <div className="mt-6">
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
                 <a
                   href="#work"
                   data-cursor="EXPLORE"
@@ -112,6 +112,9 @@ export function Hero() {
                   <span>Explore Selected Work</span>
                   <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                 </a>
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-muted">
+                  Direct developer access · Mobile-first
+                </span>
               </div>
             </HeroEntrance>
 
@@ -239,9 +242,9 @@ export function Hero() {
                 </div>
               }
               badge={
-                <div className="flex items-center gap-2 rounded-full border border-border-hair bg-canvas px-3.5 py-2 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.45)]">
-                  <Sparkles className="h-3.5 w-3.5 text-accent" />
-                  <span className="font-mono text-[10.5px] font-medium text-ink">
+                <div className="flex items-center gap-2 rounded-full border border-canvas/15 bg-[#1A1917] px-3 py-1 normal-case tracking-normal">
+                  <Sparkles className="h-3 w-3 text-accent-bright" />
+                  <span className="font-mono text-[10px] font-medium text-canvas/85">
                     Built by {siteConfig.founder.name}
                   </span>
                 </div>

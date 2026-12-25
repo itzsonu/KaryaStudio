@@ -528,3 +528,10 @@ export function getNextProject(currentSlug: string): ProjectItem | undefined {
   if (idx === -1) return undefined;
   return projects[(idx + 1) % projects.length];
 }
+
+export function getPrevProject(currentSlug: string): ProjectItem | undefined {
+  if (projects.length <= 1) return undefined;
+  const idx = projects.findIndex((project) => project.slug === currentSlug);
+  if (idx === -1) return undefined;
+  return projects[(idx - 1 + projects.length) % projects.length];
+}

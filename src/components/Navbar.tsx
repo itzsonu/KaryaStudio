@@ -1,7 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, m } from "motion/react";
+import {
+  AnimatePresence,
+  m,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "motion/react";
 import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 import { navLinks } from "@/data/content";
 import { buildWhatsappUrl, siteConfig } from "@/config/site";
@@ -19,6 +25,14 @@ export function Navbar() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll();
+  const progressScale = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 34,
+    restDelta: 0.001,
+  });
 
   const whatsappUrl = buildWhatsappUrl();
 
@@ -155,6 +169,15 @@ export function Navbar() {
             </button>
           </div>
         </div>
+
+        {/* Minimal scroll-linked editorial reading progress hairline */}
+        {!shouldReduceMotion && (
+          <m.div
+            aria-hidden="true"
+            style={{ scaleX: progressScale }}
+            className="pointer-events-none absolute inset-x-0 -bottom-px h-[1.5px] origin-left bg-accent/85 will-change-transform"
+          />
+        )}
       </m.header>
 
       {/* Full-screen Editorial Mobile Menu with smooth enter/exit & staggered links */}

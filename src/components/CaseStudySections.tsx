@@ -157,7 +157,7 @@ export function CaseStudyHero({ project }: { project: ProjectItem }) {
       <section className="border-b border-border-hair bg-paper-grid py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <Reveal className="lg:col-span-5 space-y-6" distance={18} duration={0.58}>
+            <Reveal className="min-w-0 lg:col-span-5 space-y-6" distance={18} duration={0.58}>
               {metaChips}
               <h1 className="text-[clamp(2.6rem,5.4vw,4.7rem)] font-semibold leading-[0.96] tracking-[-0.045em] text-ink">
                 {project.title}
@@ -183,7 +183,7 @@ export function CaseStudyHero({ project }: { project: ProjectItem }) {
               <div className="pt-2">{ctaGroup}</div>
             </Reveal>
 
-            <Reveal className="lg:col-span-7" delay={0.1} distance={22}>
+            <Reveal className="min-w-0 lg:col-span-7" delay={0.1} distance={22}>
               <ProjectVisual
                 project={project}
                 priority
@@ -210,12 +210,12 @@ export function CaseStudyHero({ project }: { project: ProjectItem }) {
             </div>
 
             <div className="grid gap-6 lg:grid-cols-12 lg:items-end pt-2">
-              <div className="lg:col-span-8">
+              <div className="min-w-0 lg:col-span-8">
                 <h1 className="text-[clamp(2.7rem,6vw,5.4rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-ink">
                   {project.title}
                 </h1>
               </div>
-              <div className="lg:col-span-4 lg:pb-1 space-y-4">
+              <div className="min-w-0 lg:col-span-4 lg:pb-1 space-y-4">
                 <p className="text-[16.5px] leading-[1.6] text-muted">
                   {project.subtitle}
                 </p>
@@ -392,9 +392,9 @@ export function ProjectFeatures({ project }: { project: ProjectItem }) {
                 <Reveal
                   delay={Math.min(idx * 0.04, 0.24)}
                   distance={12}
-                  className="grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline"
+                  className="group grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline transition-colors duration-200 hover:bg-canvas/55 px-2 -mx-2 rounded-lg"
                 >
-                  <span className="font-serif italic text-[24px] leading-none text-accent sm:col-span-2">
+                  <span className="font-serif italic text-[24px] leading-none text-accent transition-transform duration-200 group-hover:translate-x-1 sm:col-span-2">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <p className="text-[16px] leading-[1.6] text-ink-soft sm:col-span-10">
@@ -477,6 +477,42 @@ export function ProjectVisualDirection({ project }: { project: ProjectItem }) {
   );
 }
 
+function getCtaCopy(project: ProjectItem): { headingLead: string; headingAccent: string; body: string } {
+  if (project.clientType === "Demo Showcase" || project.isConcept) {
+    return {
+      headingLead: "Want something tailored to ",
+      headingAccent: "your actual business",
+      body: "Use this showcase as a starting direction and tell us what your website needs to accomplish.",
+    };
+  }
+  switch (project.category) {
+    case "Real Estate":
+      return {
+        headingLead: "Planning a property or ",
+        headingAccent: "plotting website",
+        body: "Explore the live website directly, or message us to plan property discovery, galleries, and enquiry flows for your project.",
+      };
+    case "E-Commerce":
+      return {
+        headingLead: "Launching or upgrading an ",
+        headingAccent: "online storefront",
+        body: "Explore the live store directly, or message us to discuss mobile-first product discovery and enquiry-ready shopping flows.",
+      };
+    case "Healthcare / E-Commerce":
+      return {
+        headingLead: "Need a clear, trust-first ",
+        headingAccent: "healthcare website",
+        body: "Browse the live website directly, or reach out to structure services, product navigation, and direct support cleanly.",
+      };
+    default:
+      return {
+        headingLead: "Need a custom build or ",
+        headingAccent: "web application",
+        body: "Reach out directly to discuss architecture, scope, and a clean delivery plan for your next project.",
+      };
+  }
+}
+
 /**
  * SECTION G — Closing Project CTA
  */
@@ -490,6 +526,7 @@ export function ProjectCTA({
   const hasLiveUrl = isSafeHttpUrl(project.links.liveUrl);
   const liveLabel =
     project.clientType === "Demo Showcase" ? "Open Live Demo" : "Visit Live Website";
+  const ctaCopy = getCtaCopy(project);
 
   return (
     <section className="border-b border-border-hair bg-canvas py-16 sm:py-24">
@@ -501,16 +538,14 @@ export function ProjectCTA({
                 Explore {project.title}
               </p>
               <h2 className="text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-ink">
-                Interested in a similar{" "}
+                {ctaCopy.headingLead}
                 <span className="font-serif italic font-normal text-accent">
-                  digital experience
+                  {ctaCopy.headingAccent}
                 </span>
                 ?
               </h2>
               <p className="mt-3 text-[15.5px] leading-[1.66] text-muted">
-                {hasLiveUrl
-                  ? "Browse the live website directly, or return to Selected Work to explore more projects across our portfolio."
-                  : "Explore more projects in Selected Work or reach out to discuss your website requirements."}
+                {ctaCopy.body}
               </p>
             </div>
 
@@ -520,7 +555,7 @@ export function ProjectCTA({
                   href={project.links.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[14px] font-semibold text-canvas transition-colors hover:bg-accent"
+                  className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[14px] font-semibold text-canvas transition-[background-color,transform] hover:bg-accent active:scale-[0.97]"
                 >
                   <span>{liveLabel}</span>
                   <ExternalLink className="h-4 w-4" />
@@ -531,7 +566,7 @@ export function ProjectCTA({
                   href={whatsappUrl}
                   placement="case-study"
                   service={project.category}
-                  className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-[14px] font-semibold text-white transition-colors hover:bg-whatsapp-hover"
+                  className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-[14px] font-semibold text-white transition-[background-color,transform] hover:bg-whatsapp-hover active:scale-[0.97]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Discuss Similar</span>
@@ -539,7 +574,7 @@ export function ProjectCTA({
               )}
               <Link
                 href="/#work"
-                className="group inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white px-5 py-3.5 text-[13.5px] font-semibold text-ink transition-colors hover:border-ink"
+                className="group inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white px-5 py-3.5 text-[13.5px] font-semibold text-ink transition-[border-color,transform] hover:border-ink active:scale-[0.97]"
               >
                 <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
                 <span>All Projects</span>
@@ -553,12 +588,14 @@ export function ProjectCTA({
 }
 
 /**
- * SECTION H — Next Project Navigation with real project thumbnail
+ * SECTION H — Previous / Next Project Navigation with real project thumbnail
  */
 export function NextProjectNavigation({
   nextProject,
+  prevProject,
 }: {
   nextProject: ProjectItem;
+  prevProject?: ProjectItem;
 }) {
   const classLabel = getClassificationLabel(nextProject);
 
@@ -566,13 +603,24 @@ export function NextProjectNavigation({
     <section className="border-b border-border-dark bg-ink bg-dark-grid py-16 sm:py-24 text-canvas">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
         <Reveal distance={18}>
-          <div className="mb-8 flex items-center justify-between border-b border-border-dark pb-4 font-mono text-[11px] uppercase tracking-[0.14em]">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border-dark pb-4 font-mono text-[11px] uppercase tracking-[0.14em]">
             <span className="text-accent-bright">
               Next Project · {nextProject.index}
             </span>
-            <span className="text-canvas/50">
-              {nextProject.category} · {classLabel}
-            </span>
+            <div className="flex flex-wrap items-center gap-5">
+              {prevProject && prevProject.slug !== nextProject.slug && (
+                <Link
+                  href={`/work/${prevProject.slug}`}
+                  className="group/prev inline-flex items-center gap-1.5 text-canvas/65 transition-colors hover:text-accent-bright"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover/prev:-translate-x-0.5" />
+                  <span>Prev: {prevProject.title}</span>
+                </Link>
+              )}
+              <span className="hidden sm:inline text-canvas/45">
+                {nextProject.category} · {classLabel}
+              </span>
+            </div>
           </div>
 
           <Link

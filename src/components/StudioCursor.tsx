@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   m,
@@ -10,18 +10,29 @@ import {
 } from "motion/react";
 import { STUDIO_EASE } from "./motion/MotionProvider";
 
+type CursorMode = "default" | "interactive" | "label";
+
 /**
  * Context-aware desktop editorial cursor.
  * - Active only on fine-pointer hover devices (`(hover: hover) and (pointer: fine)`).
  * - Never hides the OS cursor globally so usability/accessibility stay 100%.
- * - Morphs into a sleek labeled terracotta pill when hovering elements with `data-cursor`.
- * - Zero React re-renders during mouse movement (uses motion values + springs).
+ * - Uses GPU-composited `x`/`y` transforms + springs (zero layout thrash).
+ * - Uses refs to guard visibility/mode transitions so ordinary pointer movement
+ *   triggers zero React re-renders.
+ * - Displays subtle ring expansion on links/buttons and terracotta labeled pills
+ *   (`VIEW`, `OPEN`, `EXPLORE`, `START`, `WAVE`, `NEXT`, `DRAG`, etc.) on
+ *   elements with `data-cursor`.
  */
 export function StudioCursor() {
   const shouldReduceMotion = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [mode, setMode] = useState<CursorMode>("default");
   const [label, setLabel] = useState<string | null>(null);
+
+  const visibleRef = useRef(false);
+  const modeRef = useRef<CursorMode>("default");
+  const labelRef = useRef<string | null>(null);
 
   const rawX = useMotionValue(-100);
   const rawY = useMotionValue(-100);
@@ -44,16 +55,49 @@ export function StudioCursor() {
       if (e.pointerType !== "mouse") return;
       rawX.set(e.clientX);
       rawY.set(e.clientY);
-      setVisible(true);
+
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
 
       const target = e.target instanceof Element ? e.target : null;
       const tagged = target?.closest<HTMLElement>("[data-cursor]");
       const nextLabel = tagged?.getAttribute("data-cursor")?.trim() || null;
-      setLabel((prev) => (prev === nextLabel ? prev : nextLabel));
+
+      if (nextLabel) {
+        if (labelRef.current !== nextLabel) {
+          labelRef.current = nextLabel;
+          setLabel(nextLabel);
+        }
+        if (modeRef.current !== "label") {
+          modeRef.current = "label";
+          setMode("label");
+        }
+        return;
+      }
+
+      if (labelRef.current !== null) {
+        labelRef.current = null;
+        setLabel(null);
+      }
+
+      const interactive = target?.closest(
+        "a[href], button:not([disabled]), [role='tab'], input, select, textarea"
+      );
+      const nextMode: CursorMode = interactive ? "interactive" : "default";
+      if (modeRef.current !== nextMode) {
+        modeRef.current = nextMode;
+        setMode(nextMode);
+      }
     };
 
     const handleLeave = () => {
+      visibleRef.current = false;
+      modeRef.current = "default";
+      labelRef.current = null;
       setVisible(false);
+      setMode("default");
       setLabel(null);
     };
 
@@ -71,32 +115,43 @@ export function StudioCursor() {
     <m.div
       aria-hidden="true"
       style={{
-        left: x,
-        top: y,
+        x,
+        y,
+        translateX: "-50%",
+        translateY: "-50%",
         opacity: visible ? 1 : 0,
       }}
-      className="pointer-events-none fixed z-[90] -translate-x-1/2 -translate-y-1/2 will-change-transform transition-opacity duration-200 hidden lg:block"
+      className="pointer-events-none fixed left-0 top-0 z-[90] will-change-transform transition-opacity duration-200 hidden lg:block"
     >
       <AnimatePresence mode="wait">
-        {label ? (
+        {mode === "label" && label ? (
           <m.div
             key={`pill-${label}`}
-            initial={{ scale: 0.65, opacity: 0 }}
+            initial={{ scale: 0.72, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.7, opacity: 0 }}
-            transition={{ duration: 0.18, ease: STUDIO_EASE }}
-            className="flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-canvas shadow-[0_8px_22px_-6px_rgba(181,61,36,0.55)]"
+            exit={{ scale: 0.76, opacity: 0 }}
+            transition={{ duration: 0.16, ease: STUDIO_EASE }}
+            className="flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-canvas shadow-[0_8px_22px_-6px_rgba(181,61,36,0.52)]"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-canvas" />
             <span>{label}</span>
           </m.div>
+        ) : mode === "interactive" ? (
+          <m.div
+            key="interactive-ring"
+            initial={{ scale: 0.65, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.7, opacity: 0 }}
+            transition={{ duration: 0.16, ease: STUDIO_EASE }}
+            className="h-7 w-7 rounded-full border border-accent/70 bg-accent/[0.06]"
+          />
         ) : (
           <m.div
             key="dot"
             initial={{ scale: 0.5, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.5, opacity: 0 }}
-            transition={{ duration: 0.18, ease: STUDIO_EASE }}
+            transition={{ duration: 0.16, ease: STUDIO_EASE }}
             className="h-2.5 w-2.5 rounded-full border border-accent bg-accent/20"
           />
         )}

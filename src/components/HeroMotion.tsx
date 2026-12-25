@@ -36,7 +36,7 @@ export function HeroHeadline() {
 
   if (shouldReduceMotion) {
     return (
-      <h1 className="text-[clamp(3rem,8.4vw,7.75rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-ink">
+      <h1 className="text-[clamp(2.35rem,6.9vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-ink">
         <span className="block">Your Business</span>
         <span className="block lg:pl-[8%]">
           Deserves{" "}
@@ -51,7 +51,7 @@ export function HeroHeadline() {
 
   return (
     <h1
-      className="text-[clamp(3rem,8.4vw,7.75rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-ink"
+      className="text-[clamp(2.35rem,6.9vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-ink"
       aria-label="Your Business Deserves More Than Just a Website."
     >
       {lines.map((line, i) => (
@@ -186,15 +186,23 @@ export function HeroVisualStage({
   return (
     <div
       ref={stageRef}
-      className="relative rounded-2xl border border-border-dark bg-ink bg-dark-grid p-5 sm:p-8 lg:p-10 pb-12 sm:pb-14 shadow-[0_40px_90px_-38px_rgba(17,17,16,0.52)]"
+      className="relative rounded-2xl border border-border-dark bg-ink bg-dark-grid p-5 sm:p-7 lg:p-8 pb-11 sm:pb-12 shadow-[0_40px_90px_-38px_rgba(17,17,16,0.52)]"
     >
-      {/* Subtle architectural corner index */}
-      <div className="mb-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-canvas/45">
-        <span>KARYA / LIVE PREVIEW</span>
+      {/* Top plate metadata bar with integrated craft badge (zero browser-chrome overlap) */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-canvas/45">
         <span className="inline-flex items-center gap-1.5 text-accent-bright">
           <span className="h-1.5 w-1.5 rounded-full bg-accent-bright" />
           EXHIBITION PLATE 01
         </span>
+        <m.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.38, ease: STUDIO_EASE }}
+          style={parallaxActive ? { y: badgeY } : undefined}
+          className="hidden sm:block will-change-transform"
+        >
+          {badge}
+        </m.div>
       </div>
 
       <div className="relative mx-auto max-w-[640px] lg:max-w-none">
@@ -224,21 +232,6 @@ export function HeroVisualStage({
             className="will-change-transform"
           >
             {phone}
-          </m.div>
-        </m.div>
-
-        {/* Floating Craft Tag */}
-        <m.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.56, delay: 0.44, ease: STUDIO_EASE }}
-          className="hidden sm:block absolute -top-4 -right-3"
-        >
-          <m.div
-            style={parallaxActive ? { y: badgeY } : undefined}
-            className="will-change-transform"
-          >
-            {badge}
           </m.div>
         </m.div>
       </div>

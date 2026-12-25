@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import {
@@ -14,10 +16,19 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { services, type ServiceItem } from "@/data/content";
+import { getProjectBySlug } from "@/data/projects";
 import { buildServiceWhatsappUrl } from "@/config/site";
 import { Reveal } from "./motion/Reveal";
 import { STUDIO_EASE, STUDIO_SPRING } from "./motion/MotionProvider";
 import { TrackedWhatsappLink } from "./TrackedWhatsappLink";
+
+const SERVICE_RELATED_SLUG: Partial<Record<ServiceItem["id"], string>> = {
+  "business-website": "kjs-township",
+  "landing-page": "24-realty",
+  "portfolio-website": "interactive-portfolio",
+  "ecommerce-website": "eraya-style",
+  "custom-web-app": "freelancechain",
+};
 
 interface ServicesProps {
   onSelectService: (serviceTitle: string) => void;
@@ -320,6 +331,44 @@ export function Services({ onSelectService }: ServicesProps) {
                             {service.description}
                           </p>
                           <ServicePreviewVisual variant={service.variant} />
+                          {(() => {
+                            const relSlug = SERVICE_RELATED_SLUG[service.id];
+                            const rel = relSlug
+                              ? getProjectBySlug(relSlug)
+                              : undefined;
+                            if (!rel) return null;
+                            return (
+                              <Link
+                                href={`/work/${rel.slug}`}
+                                className="flex items-center justify-between gap-3 rounded-xl border border-border-dark bg-[#1A1917] p-2.5 pr-4 transition-colors hover:border-accent-bright/50"
+                              >
+                                <div className="flex items-center gap-3 min-w-0">
+                                  {rel.media.cover && (
+                                    <div className="relative h-11 w-14 shrink-0 overflow-hidden rounded-lg border border-canvas/10 bg-[#141413]">
+                                      <Image
+                                        src={rel.media.cover.src}
+                                        alt={rel.media.cover.alt}
+                                        width={rel.media.cover.width}
+                                        height={rel.media.cover.height}
+                                        sizes="56px"
+                                        loading="lazy"
+                                        className="h-full w-full scale-[1.016] object-cover object-top"
+                                      />
+                                    </div>
+                                  )}
+                                  <div className="min-w-0">
+                                    <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-accent-bright">
+                                      Related Case Study
+                                    </p>
+                                    <p className="text-[13px] font-semibold text-canvas truncate">
+                                      {rel.title}
+                                    </p>
+                                  </div>
+                                </div>
+                                <ArrowUpRight className="h-4 w-4 shrink-0 text-canvas/60" />
+                              </Link>
+                            );
+                          })()}
                           <ul className="space-y-2">
                             {service.businessValue.map((point) => (
                               <li
@@ -395,6 +444,50 @@ export function Services({ onSelectService }: ServicesProps) {
                   </p>
 
                   <ServicePreviewVisual variant={activeService.variant} />
+
+                  {/* Verified Related Project Preview (only where an authentic match exists) */}
+                  {(() => {
+                    const relatedSlug = SERVICE_RELATED_SLUG[activeService.id];
+                    const related = relatedSlug
+                      ? getProjectBySlug(relatedSlug)
+                      : undefined;
+                    if (!related) return null;
+
+                    return (
+                      <Link
+                        href={`/work/${related.slug}`}
+                        data-cursor="VIEW"
+                        className="group/rel flex items-center justify-between gap-3 rounded-xl border border-border-dark bg-[#1A1917] p-2.5 pr-4 transition-colors duration-200 hover:border-accent-bright/50"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          {related.media.cover && (
+                            <div
+                              className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-canvas/10 bg-[#141413]"
+                            >
+                              <Image
+                                src={related.media.cover.src}
+                                alt={related.media.cover.alt}
+                                width={related.media.cover.width}
+                                height={related.media.cover.height}
+                                sizes="64px"
+                                loading="lazy"
+                                className="h-full w-full scale-[1.016] object-cover object-top transition-transform duration-300 group-hover/rel:scale-[1.08] motion-reduce:transition-none"
+                              />
+                            </div>
+                          )}
+                          <div className="min-w-0">
+                            <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-accent-bright">
+                              Related Live Work
+                            </p>
+                            <p className="text-[13px] font-semibold text-canvas truncate">
+                              {related.title}
+                            </p>
+                          </div>
+                        </div>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-canvas/50 transition-transform duration-200 group-hover/rel:translate-x-0.5 group-hover/rel:-translate-y-0.5 group-hover/rel:text-accent-bright" />
+                      </Link>
+                    );
+                  })()}
 
                   <ul className="space-y-2.5 pt-1">
                     {activeService.businessValue.map((point) => (
