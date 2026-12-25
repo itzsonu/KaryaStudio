@@ -140,38 +140,72 @@ section[id] {
   transform: translateY(0);
 }
 
-/* Gentle CSS marquee */
+/* Gentle GPU-composited CSS marquee with edge fade and reduced-motion support */
+.marquee-wrapper {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
+}
+
 @keyframes studioMarquee {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: studioMarquee 36s linear infinite;
+  will-change: transform;
+  animation: studioMarquee 42s linear infinite;
 }
 
-.marquee-wrapper:hover .animate-marquee {
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:focus-within .animate-marquee {
   animation-play-state: paused;
 }
 
 /* Subtle floating motion on hero preview device */
 @keyframes gentleFloat {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translate3d(0, -5px, 0);
   }
 }
 
 .animate-gentle-float {
-  animation: gentleFloat 6s ease-in-out infinite;
+  will-change: transform;
+  animation: gentleFloat 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-wrapper {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .animate-marquee {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
 }
 
 /* Modal / Drawer entrance */
@@ -211,7 +245,9 @@ section[id] {
   .animate-marquee,
   .animate-gentle-float,
   .animate-panel-fade,
-  .animate-panel-slide {
+  .animate-panel-slide,
+  .animate-ping,
+  .animate-spin {
     animation: none !important;
   }
 

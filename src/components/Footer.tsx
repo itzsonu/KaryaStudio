@@ -1,23 +1,45 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { navLinks, services } from "@/data/content";
-import { hasConfiguredEmail, hasConfiguredWhatsapp, isSafeHttpUrl, siteConfig } from "@/config/site";
-import { BrandMark } from "./Navbar";
+import {
+  hasConfiguredEmail,
+  hasConfiguredWhatsapp,
+  isSafeHttpUrl,
+  siteConfig,
+} from "@/config/site";
+import { BrandMark } from "./BrandMark";
+import { HairlineDivider, WordmarkParallax } from "./EditorialMotion";
 
-export function Footer() {
+export function Footer({ basePath = "" }: { basePath?: string }) {
   const year = new Date().getFullYear();
+  const resolveHash = (href: string) =>
+    href.startsWith("#") ? `${basePath}${href}` : href;
 
   return (
     <footer className="bg-ink text-canvas pt-16 pb-24 md:pb-12">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        {/* Top Multi-Column Grid */}
-        <div className="grid gap-12 border-b border-border-dark pb-14 lg:grid-cols-12">
-          <div className="lg:col-span-4 space-y-5">
-            <BrandMark dark />
-            <p className="max-w-[360px] text-[14.5px] leading-[1.68] text-canvas/65">
+        {/* Top Utility Strip with Back-to-Top Control */}
+        <div className="mb-12 flex items-center justify-between border-b border-border-dark pb-6">
+          <BrandMark dark />
+          <a
+            href={resolveHash("#home")}
+            aria-label="Back to top"
+            data-cursor="TOP"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-border-dark px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-canvas/75 transition-[border-color,color,transform] duration-250 hover:-translate-y-0.5 hover:border-accent-bright hover:text-accent-bright"
+          >
+            <span className="hidden sm:inline">Back to top</span>
+            <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
+          </a>
+        </div>
+
+        {/* Multi-Column Editorial Directory */}
+        <div className="grid gap-12 pb-14 lg:grid-cols-12">
+          <div className="lg:col-span-4 space-y-4">
+            <p className="max-w-[360px] text-[15px] leading-[1.7] text-canvas/68">
               {siteConfig.brand.shortDescription}
             </p>
             <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-canvas/45">
-              Developer-led by {siteConfig.founder.name} · {siteConfig.contact.location}
+              Developer-led by {siteConfig.founder.name} ·{" "}
+              {siteConfig.contact.location}
             </p>
           </div>
 
@@ -31,10 +53,14 @@ export function Footer() {
                 {navLinks.map((link) => (
                   <li key={link.href}>
                     <a
-                      href={link.href}
-                      className="text-canvas/80 transition-colors hover:text-accent-bright"
+                      href={resolveHash(link.href)}
+                      className="group relative inline-block text-canvas/80 transition-colors duration-200 hover:text-accent-bright"
                     >
-                      {link.label}
+                      <span>{link.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-accent-bright transition-transform duration-300 group-hover:scale-x-100"
+                      />
                     </a>
                   </li>
                 ))}
@@ -50,10 +76,14 @@ export function Footer() {
                 {services.map((service) => (
                   <li key={service.id}>
                     <a
-                      href="#services"
-                      className="text-canvas/80 transition-colors hover:text-accent-bright"
+                      href={resolveHash("#services")}
+                      className="group relative inline-block text-canvas/80 transition-colors duration-200 hover:text-accent-bright"
                     >
-                      {service.shortTitle}
+                      <span>{service.shortTitle}</span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-accent-bright transition-transform duration-300 group-hover:scale-x-100"
+                      />
                     </a>
                   </li>
                 ))}
@@ -70,37 +100,52 @@ export function Footer() {
                   {hasConfiguredEmail() ? (
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
-                      className="hover:text-accent-bright"
+                      className="group relative inline-block transition-colors duration-200 hover:text-accent-bright"
                     >
-                      {siteConfig.contact.email}
+                      <span>{siteConfig.contact.email}</span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-accent-bright transition-transform duration-300 group-hover:scale-x-100"
+                      />
                     </a>
                   ) : (
-                    <a href="#contact" className="text-canvas/65 hover:text-accent-bright">
-                      Use Project Enquiry Form
+                    <a
+                      href={resolveHash("#contact")}
+                      className="group relative inline-block text-canvas/65 transition-colors duration-200 hover:text-accent-bright"
+                    >
+                      <span>Use Project Enquiry Form</span>
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-accent-bright transition-transform duration-300 group-hover:scale-x-100"
+                      />
                     </a>
                   )}
                 </li>
                 {hasConfiguredWhatsapp() && (
                   <li>
-                    <span>+{siteConfig.contact.whatsappNumber.replace(/\D/g, "")}</span>
+                    <span>
+                      +{siteConfig.contact.whatsappNumber.replace(/\D/g, "")}
+                    </span>
                   </li>
                 )}
               </ul>
 
               {siteConfig.social.some((soc) => isSafeHttpUrl(soc.href)) ? (
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {siteConfig.social.filter((soc) => isSafeHttpUrl(soc.href)).map((soc) => (
-                    <a
-                      key={soc.label}
-                      href={soc.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full border border-border-dark px-3 py-1 text-[12px] text-canvas/80 transition-colors hover:border-accent-bright hover:text-accent-bright"
-                    >
-                      <span>{soc.label}</span>
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
-                  ))}
+                  {siteConfig.social
+                    .filter((soc) => isSafeHttpUrl(soc.href))
+                    .map((soc) => (
+                      <a
+                        key={soc.label}
+                        href={soc.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1 rounded-full border border-border-dark px-3 py-1 text-[12px] text-canvas/80 transition-[border-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent-bright hover:text-accent-bright"
+                      >
+                        <span>{soc.label}</span>
+                        <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </a>
+                    ))}
                 </div>
               ) : (
                 <p className="mt-4 text-[12px] text-canvas/45">
@@ -111,16 +156,22 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Oversized Editorial Wordmark */}
+        <HairlineDivider dark />
+
+        {/* Monumental Edge-to-Edge Editorial Wordmark */}
         <div
           aria-hidden="true"
-          className="overflow-hidden border-b border-border-dark py-6 sm:py-10 select-none"
+          className="overflow-hidden py-6 sm:py-10 select-none"
         >
-          <p className="font-sans text-[clamp(3.6rem,17.5vw,15rem)] font-bold leading-[0.82] tracking-[-0.05em] text-canvas/[0.94] text-center">
-            {siteConfig.brand.wordmark}
-            <span className="text-accent-bright">.</span>
-          </p>
+          <WordmarkParallax>
+            <p className="font-sans text-[clamp(4rem,19.5vw,17.5rem)] font-bold leading-[0.8] tracking-[-0.055em] text-canvas/[0.95] text-center">
+              {siteConfig.brand.wordmark}
+              <span className="text-accent-bright">.</span>
+            </p>
+          </WordmarkParallax>
         </div>
+
+        <HairlineDivider dark delay={0.08} />
 
         {/* Bottom Copyright Bar */}
         <div className="flex flex-col gap-3 pt-6 text-[12.5px] text-canvas/50 sm:flex-row sm:items-center sm:justify-between">

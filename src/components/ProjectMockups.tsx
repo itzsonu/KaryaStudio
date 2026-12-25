@@ -13,6 +13,15 @@ import {
   Sparkles,
   Terminal,
 } from "lucide-react";
+import { handleRovingTabKeyDown, makeTabId } from "@/lib/tabNavigation";
+
+const FREELANCE_ROLES = ["Client", "Freelancer", "Admin"] as const;
+const PORTFOLIO_MODULES = ["milestone", "azure", "memory"] as const;
+const PORTFOLIO_MODULE_LABELS: Record<(typeof PORTFOLIO_MODULES)[number], string> = {
+  milestone: "Milestone Simulator",
+  azure: "Azure Explorer",
+  memory: "Memory Game",
+};
 
 /**
  * 1. Interactive FreelanceChain Collaboration Platform browser mockup
@@ -89,27 +98,41 @@ export function FreelanceChainMockup() {
           aria-label="Preview FreelanceChain role workspace"
           className="inline-flex rounded-full border border-border-hair bg-surface p-0.5"
         >
-          {(["Client", "Freelancer", "Admin"] as const).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              role="tab"
-              aria-selected={role === tab}
-              onClick={() => setRole(tab)}
-              className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
-                role === tab
-                  ? "bg-ink text-canvas shadow-xs"
-                  : "text-muted hover:text-ink"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
+          {FREELANCE_ROLES.map((tab) => {
+            const isSelected = role === tab;
+            return (
+              <button
+                key={tab}
+                id={makeTabId("fc-role", tab)}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                aria-controls="fc-role-panel"
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => setRole(tab)}
+                onKeyDown={(e) =>
+                  handleRovingTabKeyDown(e, FREELANCE_ROLES, tab, setRole, "fc-role")
+                }
+                className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-[background-color,color,box-shadow] duration-200 cursor-pointer ${
+                  isSelected
+                    ? "bg-ink text-canvas shadow-xs"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                {tab}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Board Preview */}
-      <div className="grid grid-cols-1 gap-2.5 bg-canvas/70 p-4 sm:grid-cols-3">
+      <div
+        id="fc-role-panel"
+        role="tabpanel"
+        aria-labelledby={makeTabId("fc-role", role)}
+        className="grid grid-cols-1 gap-2.5 bg-canvas/70 p-4 sm:grid-cols-3"
+      >
         {active.columns.map((col, ci) => (
           <div
             key={col.label}
@@ -179,30 +202,46 @@ export function InteractivePortfolioMockup() {
           aria-label="Preview interactive portfolio modules"
           className="flex flex-wrap gap-1.5"
         >
-          {[
-            { id: "milestone", label: "Milestone Simulator" },
-            { id: "azure", label: "Azure Explorer" },
-            { id: "memory", label: "Memory Game" },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={exp === tab.id}
-              onClick={() => setExp(tab.id as "milestone" | "azure" | "memory")}
-              className={`rounded-md px-2.5 py-1 text-[10.5px] font-semibold transition-colors cursor-pointer ${
-                exp === tab.id
-                  ? "bg-ink text-canvas"
-                  : "bg-surface text-muted hover:text-ink"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          {PORTFOLIO_MODULES.map((tabId) => {
+            const isSelected = exp === tabId;
+            return (
+              <button
+                key={tabId}
+                id={makeTabId("portfolio-mod", tabId)}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                aria-controls="portfolio-mod-panel"
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => setExp(tabId)}
+                onKeyDown={(e) =>
+                  handleRovingTabKeyDown(
+                    e,
+                    PORTFOLIO_MODULES,
+                    tabId,
+                    setExp,
+                    "portfolio-mod"
+                  )
+                }
+                className={`rounded-md px-2.5 py-1 text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                  isSelected
+                    ? "bg-ink text-canvas"
+                    : "bg-surface text-muted hover:text-ink"
+                }`}
+              >
+                {PORTFOLIO_MODULE_LABELS[tabId]}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      <div className="min-h-[154px] bg-canvas/60 p-4 flex flex-col justify-center">
+      <div
+        id="portfolio-mod-panel"
+        role="tabpanel"
+        aria-labelledby={makeTabId("portfolio-mod", exp)}
+        className="min-h-[154px] bg-canvas/60 p-4 flex flex-col justify-center"
+      >
         {exp === "milestone" && (
           <div className="space-y-3">
             <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-accent">

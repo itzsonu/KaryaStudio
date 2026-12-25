@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { MetaPixel } from "@/components/MetaPixel";
+import { MotionProvider } from "@/components/motion/MotionProvider";
+import { StudioCursor } from "@/components/StudioCursor";
 import { resolveConfiguredSiteUrl, siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -135,7 +137,10 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        {children}
+        <MotionProvider>
+          <StudioCursor />
+          {children}
+        </MotionProvider>
         <MetaPixel />
       </body>
     </html>

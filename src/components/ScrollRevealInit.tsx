@@ -55,27 +55,34 @@ export function ScrollRevealInit() {
 
     document.querySelectorAll<HTMLElement>(".reveal-item").forEach(registerElement);
 
-    // Watch for newly inserted .reveal-item nodes (e.g., tabs, filters, dynamic sections)
-    const mutationObserver = new MutationObserver((mutations) => {
-      for (const mutation of mutations) {
-        mutation.addedNodes.forEach((node) => {
-          if (!(node instanceof HTMLElement)) return;
-          if (node.classList.contains("reveal-item")) {
-            registerElement(node);
-          }
-          node.querySelectorAll<HTMLElement>(".reveal-item").forEach(registerElement);
-        });
-      }
-    });
+    // Narrow MutationObserver to <main> instead of the entire document.body
+    const mainEl = document.getElementById("main-content");
+    let mutationObserver: MutationObserver | null = null;
 
-    mutationObserver.observe(document.body, {
-      childList: true,
-      subtree: true,
-    });
+    if (mainEl) {
+      mutationObserver = new MutationObserver((mutations) => {
+        for (const mutation of mutations) {
+          mutation.addedNodes.forEach((node) => {
+            if (!(node instanceof HTMLElement)) return;
+            if (node.classList.contains("reveal-item")) {
+              registerElement(node);
+            }
+            if (node.firstElementChild) {
+              node.querySelectorAll<HTMLElement>(".reveal-item").forEach(registerElement);
+            }
+          });
+        }
+      });
+
+      mutationObserver.observe(mainEl, {
+        childList: true,
+        subtree: true,
+      });
+    }
 
     return () => {
       observer.disconnect();
-      mutationObserver.disconnect();
+      mutationObserver?.disconnect();
     };
   }, []);
 

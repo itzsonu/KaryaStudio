@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -21,6 +22,8 @@ import {
   siteConfig,
 } from "@/config/site";
 import { trackMetaContact, trackMetaLead } from "@/lib/metaPixel";
+import { STUDIO_EASE } from "./motion/MotionProvider";
+import { Reveal } from "./motion/Reveal";
 import { TrackedWhatsappLink } from "./TrackedWhatsappLink";
 
 interface ContactSectionProps {
@@ -56,6 +59,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
   const [submitError, setSubmitError] = useState("");
   const [submissionState, setSubmissionState] = useState<SubmissionState>("idle");
   const [copied, setCopied] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const whatsappReady = hasConfiguredWhatsapp();
   const emailReady = hasConfiguredEmail();
@@ -196,36 +200,41 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Direct Channels & Next Steps */}
-          <div className="reveal-item lg:col-span-5">
-            <p className="mb-3 font-mono text-[11.5px] uppercase tracking-[0.12em] text-accent">
+          <Reveal className="lg:col-span-5" distance={20}>
+            <p className="mb-3 font-mono text-[11.5px] uppercase tracking-[0.14em] text-accent">
               07 / Contact
             </p>
-            <h2 className="text-[clamp(2rem,3.8vw,3.35rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">
+            <h2 className="text-[clamp(2.3rem,4.6vw,4.1rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink">
               Let&apos;s plan your{" "}
               <span className="font-serif italic font-normal text-accent">
                 next website
               </span>
               .
             </h2>
-            <p className="mt-4 max-w-[440px] text-[15.5px] leading-[1.68] text-muted">
+            <p className="mt-5 max-w-[440px] text-[15.5px] leading-[1.68] text-muted">
               Share your project details using the form or reach out directly.
               Every enquiry is reviewed personally by {siteConfig.founder.name}.
             </p>
 
-            {/* Direct Contact Cards */}
-            <div className="mt-8 space-y-3.5">
-              {/* WhatsApp */}
-              <div className="rounded-2xl border border-border-hair bg-white p-5">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-start gap-3.5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-whatsapp/10 text-whatsapp">
+            {/* Dark Editorial Direct-Contact Ticket Card */}
+            <div className="mt-8 overflow-hidden rounded-2xl border border-border-dark bg-ink text-canvas shadow-[0_28px_60px_-34px_rgba(17,17,16,0.45)]">
+              <div className="flex items-center justify-between border-b border-dashed border-canvas/15 px-6 py-4 font-mono text-[10px] uppercase tracking-[0.12em] text-canvas/50">
+                <span>Direct Channels</span>
+                <span className="text-accent-bright">Fast Reply</span>
+              </div>
+
+              <div className="divide-y divide-border-dark px-6">
+                {/* WhatsApp */}
+                <div className="flex items-center justify-between gap-4 py-5">
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-whatsapp/20 text-[#7CE0A0]">
                       <MessageCircle className="h-5 w-5" />
                     </span>
-                    <div>
-                      <p className="text-[14.5px] font-semibold text-ink">
+                    <div className="min-w-0">
+                      <p className="text-[14.5px] font-semibold text-canvas">
                         WhatsApp Conversation
                       </p>
-                      <p className="mt-0.5 text-[13px] text-muted">
+                      <p className="mt-0.5 text-[13px] text-canvas/60 truncate">
                         {whatsappReady
                           ? `+${siteConfig.contact.whatsappNumber.replace(/\D/g, "")}`
                           : "Available once WhatsApp number is configured"}
@@ -236,31 +245,29 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     <TrackedWhatsappLink
                       href={defaultWhatsappUrl}
                       placement="contact-card"
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-whatsapp px-3.5 py-2 text-[12px] font-semibold text-white hover:bg-whatsapp-hover"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-whatsapp px-3.5 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-whatsapp-hover"
                     >
                       <span>Open</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </TrackedWhatsappLink>
                   ) : (
-                    <span className="rounded-full bg-surface px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.06em] text-muted">
+                    <span className="rounded-full bg-canvas/10 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.06em] text-canvas/55">
                       Pending
                     </span>
                   )}
                 </div>
-              </div>
 
-              {/* Email */}
-              <div className="rounded-2xl border border-border-hair bg-white p-5">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-start gap-3.5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface text-ink">
+                {/* Email */}
+                <div className="flex items-center justify-between gap-4 py-5">
+                  <div className="flex items-start gap-3.5 min-w-0">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-canvas/10 text-canvas">
                       <Mail className="h-5 w-5" />
                     </span>
-                    <div>
-                      <p className="text-[14.5px] font-semibold text-ink">
+                    <div className="min-w-0">
+                      <p className="text-[14.5px] font-semibold text-canvas">
                         Email Enquiry
                       </p>
-                      <p className="mt-0.5 text-[13px] text-muted">
+                      <p className="mt-0.5 text-[13px] text-canvas/60 truncate">
                         {emailReady
                           ? siteConfig.contact.email
                           : "Available once business email is configured"}
@@ -271,22 +278,21 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     <a
                       href={`mailto:${siteConfig.contact.email}`}
                       onClick={() => trackMetaContact("contact-card-email")}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink px-3.5 py-2 text-[12px] font-semibold text-canvas hover:bg-accent"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-canvas px-3.5 py-2 text-[12px] font-semibold text-ink transition-colors hover:bg-accent-bright hover:text-canvas"
                     >
                       <span>Email</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   ) : (
-                    <span className="rounded-full bg-surface px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.06em] text-muted">
+                    <span className="rounded-full bg-canvas/10 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.06em] text-canvas/55">
                       Pending
                     </span>
                   )}
                 </div>
               </div>
 
-              {/* Location */}
-              <div className="flex items-center gap-3 px-2 pt-1 text-[13.5px] text-muted">
-                <MapPin className="h-4 w-4 text-accent shrink-0" />
+              <div className="flex items-center gap-2.5 border-t border-border-dark bg-[#181816] px-6 py-3.5 text-[12.5px] text-canvas/65">
+                <MapPin className="h-3.5 w-3.5 text-accent-bright shrink-0" />
                 <span>
                   {siteConfig.contact.location} · {siteConfig.contact.serviceArea}
                 </span>
@@ -331,13 +337,23 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 ))}
               </ol>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Project Enquiry Form */}
-          <div className="reveal-item lg:col-span-7">
+          <Reveal className="lg:col-span-7" delay={0.08} distance={22}>
             <div className="rounded-2xl border border-border-hair bg-white p-6 sm:p-9 shadow-[0_24px_60px_-38px_rgba(17,17,16,0.22)]">
+              <AnimatePresence mode="wait">
               {submissionState === "delivered" ? (
-                <div className="space-y-6 py-4" role="status" aria-live="polite">
+                <m.div
+                  key="state-delivered"
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3, ease: STUDIO_EASE }}
+                  className="space-y-6 py-4"
+                  role="status"
+                  aria-live="polite"
+                >
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-whatsapp/12 text-whatsapp">
                     <CheckCircle2 className="h-6 w-6" />
                   </div>
@@ -374,9 +390,18 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       Send another enquiry
                     </button>
                   </div>
-                </div>
+                </m.div>
               ) : submissionState === "prepared_fallback" ? (
-                <div className="space-y-6 py-4" role="status" aria-live="polite">
+                <m.div
+                  key="state-fallback"
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3, ease: STUDIO_EASE }}
+                  className="space-y-6 py-4"
+                  role="status"
+                  aria-live="polite"
+                >
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-whatsapp/12 text-whatsapp">
                     <CheckCircle2 className="h-6 w-6" />
                   </div>
@@ -429,19 +454,35 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     <button
                       type="button"
                       onClick={handleCopySummary}
-                      className="inline-flex items-center gap-2 rounded-full border border-border-hair bg-white px-5 py-2.5 text-[13px] font-semibold text-ink transition-colors hover:border-ink cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-full border border-border-hair bg-white px-5 py-2.5 text-[13px] font-semibold text-ink transition-[border-color,color,transform] duration-200 hover:border-ink active:scale-[0.97] cursor-pointer"
                     >
-                      {copied ? (
-                        <>
-                          <Check className="h-4 w-4 text-whatsapp" />
-                          <span>Copied summary</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-4 w-4" />
-                          <span>Copy Enquiry Summary</span>
-                        </>
-                      )}
+                      <AnimatePresence mode="wait" initial={false}>
+                        {copied ? (
+                          <m.span
+                            key="copied"
+                            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.85 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.85 }}
+                            transition={{ duration: 0.18, ease: STUDIO_EASE }}
+                            className="inline-flex items-center gap-2"
+                          >
+                            <Check className="h-4 w-4 text-whatsapp" />
+                            <span>Copied summary</span>
+                          </m.span>
+                        ) : (
+                          <m.span
+                            key="copy"
+                            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.85 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.85 }}
+                            transition={{ duration: 0.18, ease: STUDIO_EASE }}
+                            className="inline-flex items-center gap-2"
+                          >
+                            <Copy className="h-4 w-4" />
+                            <span>Copy Enquiry Summary</span>
+                          </m.span>
+                        )}
+                      </AnimatePresence>
                     </button>
 
                     <button
@@ -457,9 +498,18 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     Note: Your enquiry has not been delivered yet. It will only be
                     sent once you press send inside WhatsApp or your email app.
                   </p>
-                </div>
+                </m.div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                <m.form
+                  key="state-idle"
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.28, ease: STUDIO_EASE }}
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="space-y-6"
+                >
                   <div className="border-b border-border-hair pb-5">
                     <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">
                       Tell us about your project
@@ -485,15 +535,21 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     />
                   </div>
 
-                  {submitError && (
-                    <div
-                      role="alert"
-                      className="flex items-start gap-2.5 rounded-xl border border-accent/35 bg-accent/[0.06] px-4 py-3 text-[13.5px] text-accent"
-                    >
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                      <span>{submitError}</span>
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {submitError && (
+                      <m.div
+                        role="alert"
+                        initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
+                        transition={{ duration: 0.22, ease: STUDIO_EASE }}
+                        className="flex items-start gap-2.5 rounded-xl border border-accent/35 bg-accent/[0.06] px-4 py-3 text-[13.5px] text-accent"
+                      >
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                        <span>{submitError}</span>
+                      </m.div>
+                    )}
+                  </AnimatePresence>
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
@@ -523,11 +579,21 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                             : "border-border-hair focus:border-ink"
                         }`}
                       />
-                      {errors.name && (
-                        <p id="error-name" role="alert" className="mt-1.5 text-[12px] text-accent">
-                          {errors.name}
-                        </p>
-                      )}
+                      <AnimatePresence>
+                        {errors.name && (
+                          <m.p
+                            id="error-name"
+                            role="alert"
+                            initial={shouldReduceMotion ? false : { opacity: 0, y: -4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -2 }}
+                            transition={{ duration: 0.18, ease: STUDIO_EASE }}
+                            className="mt-1.5 text-[12px] text-accent"
+                          >
+                            {errors.name}
+                          </m.p>
+                        )}
+                      </AnimatePresence>
                     </div>
 
                     <div>
@@ -557,11 +623,21 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                             : "border-border-hair focus:border-ink"
                         }`}
                       />
-                      {errors.email && (
-                        <p id="error-email" role="alert" className="mt-1.5 text-[12px] text-accent">
-                          {errors.email}
-                        </p>
-                      )}
+                      <AnimatePresence>
+                        {errors.email && (
+                          <m.p
+                            id="error-email"
+                            role="alert"
+                            initial={shouldReduceMotion ? false : { opacity: 0, y: -4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -2 }}
+                            transition={{ duration: 0.18, ease: STUDIO_EASE }}
+                            className="mt-1.5 text-[12px] text-accent"
+                          >
+                            {errors.email}
+                          </m.p>
+                        )}
+                      </AnimatePresence>
                     </div>
                   </div>
 
@@ -621,11 +697,21 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                           </option>
                         ))}
                       </select>
-                      {errors.projectType && (
-                        <p id="error-type" role="alert" className="mt-1.5 text-[12px] text-accent">
-                          {errors.projectType}
-                        </p>
-                      )}
+                      <AnimatePresence>
+                        {errors.projectType && (
+                          <m.p
+                            id="error-type"
+                            role="alert"
+                            initial={shouldReduceMotion ? false : { opacity: 0, y: -4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -2 }}
+                            transition={{ duration: 0.18, ease: STUDIO_EASE }}
+                            className="mt-1.5 text-[12px] text-accent"
+                          >
+                            {errors.projectType}
+                          </m.p>
+                        )}
+                      </AnimatePresence>
                     </div>
                   </div>
 
@@ -638,9 +724,10 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       {budgetOptions.map((budget) => {
                         const selected = values.budget === budget;
                         return (
-                          <button
+                          <m.button
                             key={budget}
                             type="button"
+                            whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
                             onClick={() =>
                               setValues((v) => ({
                                 ...v,
@@ -648,14 +735,14 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                               }))
                             }
                             aria-pressed={selected}
-                            className={`rounded-full border px-3.5 py-2 text-[12.5px] font-medium transition-all cursor-pointer ${
+                            className={`rounded-full border px-3.5 py-2 text-[12.5px] font-medium transition-[background-color,color,border-color] duration-200 cursor-pointer ${
                               selected
                                 ? "border-ink bg-ink text-canvas"
                                 : "border-border-hair bg-canvas/60 text-ink-soft hover:border-ink/40"
                             }`}
                           >
                             {budget}
-                          </button>
+                          </m.button>
                         );
                       })}
                     </div>
@@ -689,11 +776,21 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                           : "border-border-hair focus:border-ink"
                       }`}
                     />
-                    {errors.description && (
-                      <p id="error-desc" role="alert" className="mt-1.5 text-[12px] text-accent">
-                        {errors.description}
-                      </p>
-                    )}
+                    <AnimatePresence>
+                      {errors.description && (
+                        <m.p
+                          id="error-desc"
+                          role="alert"
+                          initial={shouldReduceMotion ? false : { opacity: 0, y: -4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={shouldReduceMotion ? undefined : { opacity: 0, y: -2 }}
+                          transition={{ duration: 0.18, ease: STUDIO_EASE }}
+                          className="mt-1.5 text-[12px] text-accent"
+                        >
+                          {errors.description}
+                        </m.p>
+                      )}
+                    </AnimatePresence>
                   </div>
 
                   <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
@@ -704,7 +801,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     >
                       {isSubmitting ? (
                         <>
-                          <Loader2 className="h-4 w-4 animate-spin" />
+                          <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" />
                           <span>Submitting...</span>
                         </>
                       ) : (
@@ -719,10 +816,11 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       Spam-protected · Direct developer review
                     </span>
                   </div>
-                </form>
+                </m.form>
               )}
+              </AnimatePresence>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
