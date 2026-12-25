@@ -338,13 +338,13 @@ export const projects: ReadonlyArray<ProjectItem> = [
     slug: "demoprop",
     index: "07",
     title: "DemoProp",
-    subtitle: "Interactive real estate portal demonstration",
+    subtitle: "Interactive real estate portal experience",
     category: "Real Estate",
     clientType: "Demo Showcase",
     featured: false,
-    statusLabel: "DEMO SHOWCASE",
+    statusLabel: "INTERACTIVE DEMO",
     summary:
-      "An interactive real estate portal demonstration showcasing property discovery, search and browsing experiences.",
+      "An interactive real estate portal experience featuring property discovery, search, filtering and browsing.",
     highlights: [
       "Property image carousel.",
       "Property search interface.",
@@ -360,8 +360,8 @@ export const projects: ReadonlyArray<ProjectItem> = [
       "Blue and teal accents",
     ],
     stack: [],
-    role: "Real Estate Portal Demo Showcase",
-    deploymentNote: "Demo showcase hosted on Render",
+    role: "Interactive Real Estate Portal",
+    deploymentNote: "Live interactive demo · Hosted on Render",
     media: {
       cover: {
         src: "/projects/demoprop/cover.webp",
@@ -492,7 +492,6 @@ export const projects: ReadonlyArray<ProjectItem> = [
     summary:
       "An illustrative concept preview showing how we craft atmospheric, mobile-first websites for independent cafés, restaurants, and local businesses running Instagram and Facebook ads.",
     highlights: [
-      "Note: This is a fictional demonstration concept, not a commercial client project.",
       "Designed to demonstrate local-business visual storytelling and menu hierarchy.",
       "Includes quick table/location discovery and mobile-first WhatsApp ordering cues.",
     ],
@@ -503,7 +502,7 @@ export const projects: ReadonlyArray<ProjectItem> = [
       "Conversion UX",
     ],
     role: "Visual Concept Showcase",
-    deploymentNote: "Illustrative studio demonstration only",
+    deploymentNote: "Concept UI Showcase",
     media: {
       gallery: [],
     },

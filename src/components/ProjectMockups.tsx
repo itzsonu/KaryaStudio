@@ -379,7 +379,7 @@ export function ConceptCafeMockup() {
       <div className="flex items-center justify-between border-b border-[#342B26] px-4 py-2.5">
         <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#F6F1E9]/65">
           <Coffee className="h-3 w-3 text-[#E0A976]" />
-          CONCEPT DEMO · NOT A REAL CLIENT
+          CONCEPT DEMO · HOSPITALITY UI
         </span>
         <span className="font-mono text-[9.5px] text-[#E0A976]">
           LOCAL BUSINESS UI

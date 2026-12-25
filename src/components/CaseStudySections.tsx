@@ -23,9 +23,9 @@ function getClassificationLabel(project: ProjectItem): string {
     case "Founder Project":
       return "Founder Project";
     case "Demo Showcase":
-      return "Demo Showcase";
+      return "INTERACTIVE DEMO";
     case "Concept Demo":
-      return "Concept Demo";
+      return "CONCEPT DEMO";
     default:
       return project.statusLabel;
   }
@@ -46,21 +46,12 @@ export function getHeroVariant(
   return "studio-lab";
 }
 
-function ClassificationNotice({ project }: { project: ProjectItem }) {
-  if (project.clientType === "Demo Showcase") {
-    return (
-      <p className="inline-flex items-center gap-2 rounded-lg border border-accent/25 bg-accent/[0.06] px-3.5 py-2 text-[12.5px] font-medium text-accent">
-        Demo Showcase — an interactive demonstration portal, not a confirmed commercial client engagement.
-      </p>
-    );
-  }
-  if (project.isConcept) {
-    return (
-      <p className="inline-flex items-center gap-2 rounded-lg border border-accent/25 bg-accent/[0.06] px-3.5 py-2 text-[12.5px] font-medium text-accent">
-        Concept Demo — an illustrative studio showcase, not a commercial client project.
-      </p>
-    );
-  }
+/**
+ * Subtle positive label slot kept empty for clean editorial presentation;
+ * classification badges (`INTERACTIVE DEMO` / `CONCEPT DEMO`) live cleanly
+ * inside the hero metadata row.
+ */
+function ClassificationNotice(_props: { project: ProjectItem }) {
   return null;
 }
 
@@ -77,14 +68,19 @@ export function CaseStudyHero({ project }: { project: ProjectItem }) {
   const liveLabel =
     project.clientType === "Demo Showcase" ? "Open Live Demo" : "Visit Live Website";
 
+  const showCategoryChip =
+    project.category.trim().toLowerCase() !== classLabel.trim().toLowerCase();
+
   const metaChips = (
     <div className="flex flex-wrap items-center gap-2.5">
       <span className="font-serif italic text-[28px] leading-none text-accent">
         {project.index}
       </span>
-      <span className="rounded-full border border-border-hair bg-white px-3 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-soft">
-        {project.category}
-      </span>
+      {showCategoryChip && (
+        <span className="rounded-full border border-border-hair bg-white px-3 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-soft">
+          {project.category}
+        </span>
+      )}
       <span
         className={`rounded-full px-3 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] ${
           project.isConcept || project.clientType === "Demo Showcase"
@@ -234,7 +230,7 @@ export function CaseStudyHero({ project }: { project: ProjectItem }) {
                 <span className="text-accent-bright">{classLabel}</span>
               </div>
               <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-                <div className={mobilePreview ? "lg:col-span-9" : "lg:col-span-12"}>
+                <div className={mobilePreview ? "min-w-0 lg:col-span-9" : "min-w-0 lg:col-span-12"}>
                   <ProjectVisual
                     project={project}
                     priority
@@ -618,7 +614,10 @@ export function NextProjectNavigation({
                 </Link>
               )}
               <span className="hidden sm:inline text-canvas/45">
-                {nextProject.category} · {classLabel}
+                {nextProject.category.trim().toLowerCase() ===
+                classLabel.trim().toLowerCase()
+                  ? classLabel
+                  : `${nextProject.category} · ${classLabel}`}
               </span>
             </div>
           </div>

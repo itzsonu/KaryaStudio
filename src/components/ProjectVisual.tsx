@@ -95,13 +95,13 @@ export function ProjectVisual({
       >
         {showChrome && (
           <div
-            className={`flex items-center justify-between border-b px-3.5 py-2 ${
+            className={`flex min-w-0 items-center justify-between gap-2 border-b px-3.5 py-2 ${
               darkFrame
                 ? "border-canvas/10 bg-[#1F1F1D] text-canvas/55"
                 : "border-border-hair/80 bg-surface/85 text-muted"
             }`}
           >
-            <div className="flex items-center gap-1.5" aria-hidden="true">
+            <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
               <span
                 className={`h-2 w-2 rounded-full ${
                   darkFrame ? "bg-canvas/25" : "bg-ink/20"
@@ -119,11 +119,11 @@ export function ProjectVisual({
               />
             </div>
             {hostname && (
-              <span className="truncate px-3 font-mono text-[10px] tracking-[0.04em]">
+              <span className="min-w-0 flex-1 truncate px-1 text-center font-mono text-[10px] tracking-[0.04em]">
                 {hostname}
               </span>
             )}
-            <span className="font-mono text-[9px] uppercase tracking-[0.1em] opacity-70">
+            <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.1em] opacity-70">
               {project.clientType === "Demo Showcase" ? "DEMO" : "LIVE"}
             </span>
           </div>

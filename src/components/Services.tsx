@@ -223,7 +223,7 @@ export function Services({ onSelectService }: ServicesProps) {
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
         {/* Asymmetric Editorial Header */}
         <Reveal className="mb-14 grid gap-8 border-b border-ink pb-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
+          <div className="min-w-0 lg:col-span-8">
             <p className="mb-3 font-mono text-[11.5px] uppercase tracking-[0.14em] text-accent">
               01 / Capabilities &amp; Services
             </p>
@@ -235,7 +235,7 @@ export function Services({ onSelectService }: ServicesProps) {
               , not just code.
             </h2>
           </div>
-          <div className="lg:col-span-4 lg:pb-1">
+          <div className="min-w-0 lg:col-span-4 lg:pb-1">
             <p className="text-[15.5px] leading-[1.68] text-muted">
               From focused campaign landing pages to custom full-stack platforms,
               every engagement is tailored to what your audience needs to trust
@@ -247,7 +247,7 @@ export function Services({ onSelectService }: ServicesProps) {
         {/* Locomotive-Style Split Interactive Index */}
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12 lg:items-start">
           {/* Left: Bold Numbered Editorial Rows */}
-          <div className="lg:col-span-7 divide-y divide-border-hair border-b border-border-hair">
+          <div className="min-w-0 lg:col-span-7 divide-y divide-border-hair border-b border-border-hair">
             {services.map((service, idx) => {
               const isActive = idx === activeIndex;
               const Icon = getIcon(service.id);

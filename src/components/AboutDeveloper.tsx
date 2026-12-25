@@ -61,7 +61,7 @@ export function AboutDeveloper() {
                     <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-accent-bright">
                       Founder &amp; Engineer
                     </span>
-                    <span className="font-mono text-[10.5px] text-canvas/45">
+                    <span className="shrink-0 whitespace-nowrap font-mono text-[9.5px] sm:text-[10.5px] text-canvas/45">
                       {siteConfig.founder.coordinates}
                     </span>
                   </div>

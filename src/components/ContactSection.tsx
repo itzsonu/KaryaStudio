@@ -200,7 +200,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Direct Channels & Next Steps */}
-          <Reveal className="lg:col-span-5" distance={20}>
+          <Reveal className="min-w-0 lg:col-span-5" distance={20}>
             <p className="mb-3 font-mono text-[11.5px] uppercase tracking-[0.14em] text-accent">
               07 / Contact
             </p>
@@ -218,7 +218,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
             {/* Dark Editorial Direct-Contact Ticket Card */}
             <div className="mt-8 overflow-hidden rounded-2xl border border-border-dark bg-ink text-canvas shadow-[0_28px_60px_-34px_rgba(17,17,16,0.45)]">
-              <div className="flex items-center justify-between border-b border-dashed border-canvas/15 px-6 py-4 font-mono text-[10px] uppercase tracking-[0.12em] text-canvas/50">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-canvas/15 px-5 sm:px-6 py-4 font-mono text-[10px] uppercase tracking-[0.12em] text-canvas/50">
                 <span>Direct Channels</span>
                 <span className="text-accent-bright">Prefilled message ready</span>
               </div>
@@ -583,7 +583,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         }}
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? "error-name" : undefined}
-                        className={`w-full rounded-xl border bg-canvas/55 px-4 py-3 text-[15px] text-ink placeholder:text-muted/60 transition-colors focus:bg-white focus:outline-none ${
+                        className={`w-full rounded-xl border bg-canvas/55 px-4 py-3 text-[16px] sm:text-[15px] text-ink placeholder:text-muted/60 transition-colors focus:bg-white focus:outline-none ${
                           errors.name
                             ? "border-accent"
                             : "border-border-hair focus:border-ink"
@@ -627,7 +627,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         }}
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? "error-email" : undefined}
-                        className={`w-full rounded-xl border bg-canvas/55 px-4 py-3 text-[15px] text-ink placeholder:text-muted/60 transition-colors focus:bg-white focus:outline-none ${
+                        className={`w-full rounded-xl border bg-canvas/55 px-4 py-3 text-[16px] sm:text-[15px] text-ink placeholder:text-muted/60 transition-colors focus:bg-white focus:outline-none ${
                           errors.email
                             ? "border-accent"
                             : "border-border-hair focus:border-ink"
@@ -670,7 +670,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         onChange={(e) =>
                           setValues((v) => ({ ...v, businessName: e.target.value }))
                         }
-                        className="w-full rounded-xl border border-border-hair bg-canvas/55 px-4 py-3 text-[15px] text-ink placeholder:text-muted/60 transition-colors focus:border-ink focus:bg-white focus:outline-none"
+                        className="w-full rounded-xl border border-border-hair bg-canvas/55 px-4 py-3 text-[16px] sm:text-[15px] text-ink placeholder:text-muted/60 transition-colors focus:border-ink focus:bg-white focus:outline-none"
                       />
                     </div>
 
@@ -694,7 +694,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         }}
                         aria-invalid={Boolean(errors.projectType)}
                         aria-describedby={errors.projectType ? "error-type" : undefined}
-                        className={`w-full rounded-xl border bg-canvas/55 px-4 py-3 text-[15px] text-ink transition-colors focus:bg-white focus:outline-none ${
+                        className={`w-full rounded-xl border bg-canvas/55 px-4 py-3 text-[16px] sm:text-[15px] text-ink transition-colors focus:bg-white focus:outline-none ${
                           errors.projectType
                             ? "border-accent"
                             : "border-border-hair focus:border-ink"
@@ -792,7 +792,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                           ? "desc-hint error-desc"
                           : "desc-hint"
                       }
-                      className={`w-full resize-y rounded-xl border bg-canvas/55 px-4 py-3 text-[15px] leading-[1.6] text-ink placeholder:text-muted/60 transition-colors focus:bg-white focus:outline-none ${
+                      className={`w-full resize-y rounded-xl border bg-canvas/55 px-4 py-3 text-[16px] sm:text-[15px] leading-[1.6] text-ink placeholder:text-muted/60 transition-colors focus:bg-white focus:outline-none ${
                         errors.description
                           ? "border-accent"
                           : "border-border-hair focus:border-ink"

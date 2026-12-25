@@ -22,7 +22,7 @@ export function FinalCTA() {
 
         <div className="mx-auto max-w-5xl text-center">
           <Reveal distance={24} delay={0.05} duration={0.7}>
-            <h2 className="text-[clamp(2.9rem,8vw,7.4rem)] font-semibold leading-[0.91] tracking-[-0.045em] text-canvas">
+            <h2 className="text-[clamp(2.35rem,8vw,7.4rem)] font-semibold leading-[0.91] tracking-[-0.045em] text-canvas">
               Have an Idea?
               <span className="block font-serif italic font-normal text-accent-bright mt-1">
                 Let&apos;s Build Something

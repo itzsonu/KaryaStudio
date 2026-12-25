@@ -36,7 +36,7 @@ export function HeroHeadline() {
 
   if (shouldReduceMotion) {
     return (
-      <h1 className="text-[clamp(2.35rem,6.9vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-ink">
+      <h1 className="text-[clamp(2.15rem,6.9vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-ink">
         <span className="block">Your Business</span>
         <span className="block lg:pl-[8%]">
           Deserves{" "}
@@ -51,7 +51,7 @@ export function HeroHeadline() {
 
   return (
     <h1
-      className="text-[clamp(2.35rem,6.9vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-ink"
+      className="text-[clamp(2.15rem,6.9vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-ink"
       aria-label="Your Business Deserves More Than Just a Website."
     >
       {lines.map((line, i) => (
@@ -225,7 +225,7 @@ export function HeroVisualStage({
           initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.72, delay: 0.36, ease: STUDIO_EASE }}
-          className="absolute -bottom-8 -left-2 sm:-left-6 w-[144px] sm:w-[168px]"
+          className="absolute -bottom-6 left-0 sm:-bottom-8 sm:-left-6 w-[132px] sm:w-[168px]"
         >
           <m.div
             style={parallaxActive ? { y: phoneY } : undefined}
