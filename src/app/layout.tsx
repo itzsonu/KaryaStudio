@@ -82,6 +82,20 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      name: siteConfig.brand.name,
+      description: siteConfig.brand.shortDescription,
+      ...(configuredSiteUrl ? { url: configuredSiteUrl } : {}),
+      founder: {
+        "@type": "Person",
+        name: siteConfig.founder.name,
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "India",
+      },
+    },
+    {
       "@type": "Person",
       name: siteConfig.founder.name,
       jobTitle: siteConfig.founder.role,
@@ -109,8 +123,8 @@ const structuredData = {
         name: "India",
       },
       provider: {
-        "@type": "Person",
-        name: siteConfig.founder.name,
+        "@type": "Organization",
+        name: siteConfig.brand.name,
       },
     },
   ],
