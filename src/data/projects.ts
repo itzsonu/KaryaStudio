@@ -1,12 +1,17 @@
 import { siteConfig } from "@/config/site";
 
 export type ProjectCategory =
+  | "E-Commerce"
+  | "Healthcare / E-Commerce"
+  | "Real Estate"
   | "Full-Stack"
   | "Frontend"
   | "Backend / Data"
   | "Concept Demo";
 
 export type ProjectClientType =
+  | "Team-Developed"
+  | "Demo Showcase"
   | "Client Work"
   | "Founder Project"
   | "Concept Demo";
@@ -47,6 +52,7 @@ export interface ProjectItem {
   outcomes?: ReadonlyArray<string>;
   highlights: ReadonlyArray<string>;
   deliverables?: ReadonlyArray<string>;
+  visualIdentity?: ReadonlyArray<string>;
   stack: ReadonlyArray<string>;
   role: string;
   deploymentNote: string;
@@ -67,20 +73,316 @@ function optionalUrl(raw: string | undefined): string | undefined {
 }
 
 /**
- * Canonical project portfolio dataset.
- * ----------------------------------
- * Image convention for real assets (added when verified screenshots are supplied):
- *   public/projects/<slug>/cover.webp      (desktop hero, 16:10 recommended)
+ * Canonical project portfolio dataset (11 entries total):
+ * - 6 Team-Developed live websites
+ * - 1 Demo Showcase (DemoProp)
+ * - 3 Founder Projects (preserved)
+ * - 1 Concept Demo (Kofi & Hearth Roastery — preserved)
+ *
+ * Image convention for real assets:
+ *   public/projects/<slug>/cover.webp      (natural aspect ratio preserved)
  *   public/projects/<slug>/mobile.webp     (optional mobile preview)
  *   public/projects/<slug>/gallery-01.webp (optional gallery frames)
  *
  * Only verified project data belongs here. Do not fabricate descriptions,
- * client claims, metrics, dates, technologies, or screenshots.
+ * technologies, frameworks, client claims, metrics, dates, or screenshots.
  */
 export const projects: ReadonlyArray<ProjectItem> = [
+  // ---------------------------------------------------------------------------
+  // Team-Developed Websites & Demo Showcase (Phase 6.2)
+  // ---------------------------------------------------------------------------
+  {
+    slug: "eraya-style",
+    index: "01",
+    title: "Eraya Style",
+    subtitle: "Personalized jewelry & custom gifting e-commerce website",
+    category: "E-Commerce",
+    clientType: "Team-Developed",
+    featured: true,
+    statusLabel: "Team-Developed",
+    summary:
+      "An e-commerce website focused on personalized jewelry, customized gifts and premium gifting experiences.",
+    highlights: [
+      "Personalized jewelry.",
+      "Custom gifting products.",
+      "Product discovery.",
+      "Search interface.",
+      "Shopping bag.",
+      "Promotional announcement bar.",
+      "WhatsApp integration.",
+      "Gifting-oriented presentation.",
+    ],
+    visualIdentity: [
+      "White and deep burgundy palette",
+      "Premium editorial presentation",
+      "Serif typography",
+    ],
+    stack: [],
+    role: "Website Design & Development (Team)",
+    deploymentNote: "Live website · erayastyle.com",
+    media: {
+      cover: {
+        src: "/projects/eraya-style/cover.webp",
+        alt: "Eraya Style homepage showing personalized jewelry hero, burgundy announcement bar, serif wordmark, and gifting CTAs",
+        width: 988,
+        height: 853,
+      },
+      gallery: [],
+    },
+    links: {
+      liveUrl: "https://www.erayastyle.com/",
+    },
+    isConcept: false,
+  },
+  {
+    slug: "ruhil-residency-2",
+    index: "02",
+    title: "Ruhil Residency 2",
+    subtitle: "Luxury residential development website",
+    category: "Real Estate",
+    clientType: "Team-Developed",
+    featured: false,
+    statusLabel: "Team-Developed",
+    summary:
+      "A residential development website presenting apartment information, amenities, floor plans and project details.",
+    highlights: [
+      "Project overview.",
+      "Floor plans.",
+      "Amenities.",
+      "Gallery.",
+      "Connectivity information.",
+      "Contact and enquiry options.",
+    ],
+    visualIdentity: [
+      "Dark luxury architecture",
+      "Warm gold and maroon accents",
+      "Serif typography",
+    ],
+    stack: [],
+    role: "Website Design & Development (Team)",
+    deploymentNote: "Live website · ruhilresidency2.com",
+    media: {
+      cover: {
+        src: "/projects/ruhil-residency-2/cover.webp",
+        alt: "Ruhil Residency 2 dark twilight architectural homepage with project headline, navigation, and apartment summary metrics",
+        width: 1240,
+        height: 855,
+      },
+      gallery: [],
+    },
+    links: {
+      liveUrl: "https://www.ruhilresidency2.com/",
+    },
+    isConcept: false,
+  },
+  {
+    slug: "dry-fruit-house",
+    index: "03",
+    title: "Dry Fruit House",
+    subtitle: "Dry fruits, nuts & festive gifting e-commerce website",
+    category: "E-Commerce",
+    clientType: "Team-Developed",
+    featured: false,
+    statusLabel: "Team-Developed",
+    summary:
+      "An e-commerce website specializing in dry fruits, nuts, gifting products and festive hampers.",
+    highlights: [
+      "Product navigation.",
+      "Festive product presentation.",
+      "Locations section.",
+      "Mobile-friendly navigation.",
+    ],
+    visualIdentity: [
+      "Warm cream and deep maroon palette",
+      "Festive product photography",
+    ],
+    stack: [],
+    role: "Website Design & Development (Team)",
+    deploymentNote: "Live website · dryfruithouse.com",
+    media: {
+      cover: {
+        src: "/projects/dry-fruit-house/cover.webp",
+        alt: "Dry Fruit House homepage featuring ornate festive gift boxes, brand header, and mobile-friendly bottom navigation bar",
+        width: 973,
+        height: 854,
+      },
+      gallery: [],
+    },
+    links: {
+      liveUrl: "https://dryfruithouse.com/",
+    },
+    isConcept: false,
+  },
+  {
+    slug: "24-realty",
+    index: "04",
+    title: "24 Realty",
+    subtitle: "Residential & investment plots real estate website",
+    category: "Real Estate",
+    clientType: "Team-Developed",
+    featured: false,
+    statusLabel: "Team-Developed",
+    summary:
+      "A real estate website showcasing residential and investment property opportunities with property discovery and enquiry functionality.",
+    highlights: [
+      "Property navigation.",
+      "Location-based discovery sections.",
+      "Enquiry form.",
+      "Explore Properties CTA.",
+      "Talk to an Expert CTA.",
+    ],
+    visualIdentity: [
+      "Deep navy twilight landscape photography",
+      "Gold typography and crimson accents",
+    ],
+    stack: [],
+    role: "Website Design & Development (Team)",
+    deploymentNote: "Live website · 24realty.org",
+    media: {
+      cover: {
+        src: "/projects/24-realty/cover.webp",
+        alt: "24 Realty homepage with dusk landscape hero, gold and white headline, CTAs, and property enquiry card",
+        width: 1247,
+        height: 851,
+      },
+      gallery: [],
+    },
+    links: {
+      liveUrl: "https://24realty.org/",
+    },
+    isConcept: false,
+  },
+  {
+    slug: "esmart-healthcare",
+    index: "05",
+    title: "eSmart Healthcare",
+    subtitle: "Healthcare supplies & medical equipment website",
+    category: "Healthcare / E-Commerce",
+    clientType: "Team-Developed",
+    featured: false,
+    statusLabel: "Team-Developed",
+    summary:
+      "A healthcare supplies and medical equipment website featuring product discovery, healthcare services and informational content.",
+    highlights: [
+      "Search interface.",
+      "Product navigation.",
+      "Services section.",
+      "Informational pages.",
+      "Healthcare trust indicators.",
+      "WhatsApp support.",
+    ],
+    visualIdentity: [
+      "Blue gradient with teal accents",
+      "Crisp white navigation",
+    ],
+    stack: [],
+    role: "Website Design & Development (Team)",
+    deploymentNote: "Live website · esmarthealthcare.com",
+    media: {
+      cover: {
+        src: "/projects/esmart-healthcare/cover.webp",
+        alt: "eSmart Healthcare homepage showing blue gradient hero, product search, trust badges, and WhatsApp support button",
+        width: 966,
+        height: 782,
+      },
+      gallery: [],
+    },
+    links: {
+      liveUrl: "https://esmarthealthcare.com/",
+    },
+    isConcept: false,
+  },
+  {
+    slug: "kjs-township",
+    index: "06",
+    title: "KJ's Township",
+    subtitle: "Industrial plotting development website",
+    category: "Real Estate",
+    clientType: "Team-Developed",
+    featured: false,
+    statusLabel: "Team-Developed",
+    summary:
+      "A website showcasing an industrial plotting development, project information and property enquiry opportunities.",
+    highlights: [
+      "Project information.",
+      "Aerial hero presentation.",
+      "Book a Visit CTA.",
+      "Enquiry actions.",
+      "Explore Project CTA.",
+      "Gallery navigation.",
+      "Contact navigation.",
+    ],
+    visualIdentity: [
+      "Corporate light navigation",
+      "Dramatic aerial imagery",
+      "Clean typography",
+    ],
+    stack: [],
+    role: "Website Design & Development (Team)",
+    deploymentNote: "Live website · kjstownship.com",
+    media: {
+      cover: {
+        src: "/projects/kjs-township/cover.webp",
+        alt: "KJ's Township homepage featuring aerial industrial park photography, Book a Visit button, and enquiry CTAs",
+        width: 965,
+        height: 850,
+      },
+      gallery: [],
+    },
+    links: {
+      liveUrl: "https://www.kjstownship.com/",
+    },
+    isConcept: false,
+  },
+  {
+    slug: "demoprop",
+    index: "07",
+    title: "DemoProp",
+    subtitle: "Interactive real estate portal demonstration",
+    category: "Real Estate",
+    clientType: "Demo Showcase",
+    featured: false,
+    statusLabel: "DEMO SHOWCASE",
+    summary:
+      "An interactive real estate portal demonstration showcasing property discovery, search and browsing experiences.",
+    highlights: [
+      "Property image carousel.",
+      "Property search interface.",
+      "Filters.",
+      "Property type selection.",
+      "Property category navigation.",
+      "Special Offers section.",
+      "Property promotion section.",
+    ],
+    visualIdentity: [
+      "Clean modern interface",
+      "Architectural photography",
+      "Blue and teal accents",
+    ],
+    stack: [],
+    role: "Real Estate Portal Demo Showcase",
+    deploymentNote: "Demo showcase hosted on Render",
+    media: {
+      cover: {
+        src: "/projects/demoprop/cover.webp",
+        alt: "DemoProp real estate showcase homepage with architectural villa carousel, floating search bar, and property category grid",
+        width: 1248,
+        height: 857,
+      },
+      gallery: [],
+    },
+    links: {
+      liveUrl: "https://demo-realestate-prop-demo.onrender.com/",
+    },
+    isConcept: false,
+  },
+
+  // ---------------------------------------------------------------------------
+  // Existing Founder Projects & Concept Demo (Preserved)
+  // ---------------------------------------------------------------------------
   {
     slug: "freelancechain",
-    index: "01",
+    index: "08",
     title: "FreelanceChain Collaboration Platform",
     subtitle: "Multi-role MERN collaboration & milestone workspace",
     category: "Full-Stack",
@@ -120,7 +422,7 @@ export const projects: ReadonlyArray<ProjectItem> = [
   },
   {
     slug: "interactive-portfolio",
-    index: "02",
+    index: "09",
     title: "Interactive Developer Portfolio",
     subtitle: "Three custom browser-native interactive experiences",
     category: "Frontend",
@@ -150,7 +452,7 @@ export const projects: ReadonlyArray<ProjectItem> = [
   },
   {
     slug: "question-paper-hub",
-    index: "03",
+    index: "10",
     title: "Question Paper Hub Data Layer",
     subtitle: "Relational PostgreSQL schema & TypeScript API foundation",
     category: "Backend / Data",
@@ -180,7 +482,7 @@ export const projects: ReadonlyArray<ProjectItem> = [
   },
   {
     slug: "kofi-hearth-concept",
-    index: "04",
+    index: "11",
     title: "Kofi & Hearth Roastery",
     subtitle: "Illustrative local café & hospitality website direction",
     category: "Concept Demo",
