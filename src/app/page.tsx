@@ -1,4 +1,5 @@
 import { AboutDeveloper } from "@/components/AboutDeveloper";
+import { ClientLoveSection } from "@/components/ClientLoveSection";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -26,6 +27,7 @@ export default function HomePage() {
               <ProcessSection />
               <Technologies />
               <AboutDeveloper />
+              <ClientLoveSection />
               <FinalCTA />
             </>
           }
